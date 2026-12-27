@@ -4,7 +4,13 @@ const events = [
   { id: 3, title: 'Urban Art Walk', date: '16 Қаңтар, 2027', time: '14:00', location: 'Art District', category: 'Өнер', description: 'Қаланың ең жарқын көшелері, галереялары және жас суретшілерінің жұмыстары бойынша серуен.', image: 'https://images.unsplash.com/photo-1545987796-200677ee1011?auto=format&fit=crop&w=1200&q=80' }
 ];
 
-const registrations = JSON.parse(localStorage.getItem('eventEaseRegistrations') || '[]');
+let registrations = [];
+try {
+  const storedRegistrations = JSON.parse(localStorage.getItem('eventEaseRegistrations') || '[]');
+  registrations = Array.isArray(storedRegistrations) ? storedRegistrations : [];
+} catch {
+  localStorage.removeItem('eventEaseRegistrations');
+}
 let activeEventId = null;
 
 function escapeHtml(value) {
@@ -61,17 +67,11 @@ function renderRegistrationOptions() {
 }
 
 function navigate(route, id) {
-  document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
-  if (route === 'event') {
-    document.getElementById('detailView').classList.add('active');
-    renderDetail(id);
-    history.pushState({ route, id }, '', `#event/${id}`);
+  const nextHash = route === 'event' ? `#event/${id}` : `#${route}`;
+  if (location.hash === nextHash) {
+    navigateFromHash(route, id);
   } else {
-    const viewId = route === 'attendance' ? 'attendanceView' : route === 'register' ? 'registerView' : 'eventsView';
-    document.getElementById(viewId).classList.add('active');
-    if (route === 'register') renderRegistrationOptions();
-    if (route === 'attendance') renderAttendance();
-    history.pushState({ route }, '', `#${route}`);
+    location.hash = nextHash;
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -141,6 +141,7 @@ form.addEventListener('submit', event => {
 
 document.getElementById('closeDialog').addEventListener('click', () => document.getElementById('confirmDialog').close());
 window.addEventListener('hashchange', handleHashRoute);
+window.addEventListener('popstate', handleHashRoute);
 
 renderEvents();
 saveSession(localStorage.getItem('eventEaseSession') || '');
