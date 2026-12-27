@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventEase</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <button class="brand" id="homeButton" aria-label="EventEase басты беті">EventEase</button>
+    <nav aria-label="Негізгі бағыттау">
+      <button data-route="events">Іс-шаралар</button>
+      <button data-route="register">Тіркелу</button>
+      <button data-route="attendance">Қатысу</button>
+      <span id="sessionName" class="session"></span>
+    </nav>
+  </header>
+
+  <main>
+    <section id="eventsView" class="view active">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">Жеке іс-шаралар</p>
+          <h1>Алдағы кездесулер</h1>
+        </div>
+        <button class="primary" data-route="register">+ Тіркелу</button>
+      </div>
+      <div id="eventGrid" class="event-grid"></div>
+    </section>
+
+    <section id="detailView" class="view">
+      <button class="back" id="backButton">← Барлық іс-шаралар</button>
+      <article id="eventDetail" class="detail"></article>
+    </section>
+
+    <section id="registerView" class="view">
+      <div class="form-shell">
+        <p class="eyebrow">Жаңа қатысушы</p>
+        <h1>Іс-шараға тіркелу</h1>
+        <form id="registrationForm" novalidate>
+          <label>Аты-жөні
+            <input id="fullName" name="fullName" autocomplete="name" required minlength="2">
+          </label>
+          <label>Email
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </label>
+          <label>Іс-шара
+            <select id="eventSelect" name="eventId" required></select>
+          </label>
+          <label class="checkbox">
+            <input id="agreement" type="checkbox" required>
+            <span>Қатысу ережелерімен келісемін</span>
+          </label>
+          <p id="formError" class="error" role="alert"></p>
+          <button class="primary" type="submit">Тіркеуді растау</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="attendanceView" class="view">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">Бақылау панелі</p>
+          <h1>Қатысу статистикасы</h1>
+        </div>
+      </div>
+      <div id="attendanceSummary" class="stats"></div>
+      <div id="attendanceList" class="attendance-list"></div>
+    </section>
+  </main>
+
+  <dialog id="confirmDialog">
+    <p class="eyebrow">Тіркелу расталды</p>
+    <h2 id="confirmTitle">Сіз тіркелдіңіз</h2>
+    <p id="confirmText"></p>
+    <button class="primary" id="closeDialog">Жабу</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
